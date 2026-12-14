@@ -1,0 +1,54 @@
+# KaxaFirme (KXF): native targets and service inventory / targets nativos e inventário
+project: postgrade
+bin:
+  product: postgrade
+  release:
+    repository: project
+  platforms:
+  - linux-amd64
+  - windows-amd64
+  - darwin-arm64
+  targets: {}
+  services:
+    .:
+      kind: node-or-web
+      native: false
+      reason: requires-native-packaging
+      build_scripts:
+      - build:images
+    admin:
+      kind: node-or-web
+      native: false
+      reason: requires-native-packaging
+      build_scripts: []
+    p2m:
+      kind: node-or-web
+      native: false
+      reason: requires-native-packaging
+      build_scripts: []
+    pg.db.srv:
+      kind: container
+      native: false
+      reason: container-service
+      compose: docker-compose.bind.yml
+    mg.db.srv:
+      kind: container
+      native: false
+      reason: container-service
+      compose: docker-compose.bind.yml
+    admin.internal.srv:
+      kind: container
+      native: false
+      reason: container-service
+      compose: docker-compose.bind.yml
+    p2m.internal.srv:
+      kind: container
+      native: false
+      reason: container-service
+      compose: docker-compose.bind.yml
+  prerequisites:
+    version_file: VERSION
+    version_present: true
+    signing_environment:
+    - KXF_URL
+    - KXF_SIGN_TOKEN
